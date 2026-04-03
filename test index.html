@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthComm.Industries</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --void:          #050508;
+            --deep:          #0a0a12;
+            --surface:       #10101e;
+            --surface-hover: #161628;
+            --border:        #1a1a3a;
+            --border-active: #2a2a5e;
+            --muted:         #555577;
+            --text:          #c8c8e0;
+            --bright:        #e8e8ff;
+
+            /* Brand palette */
+            --green:    #00ff88;
+            --green-dim:#00aa55;
+            --green-bg: rgba(0,255,136,0.08);
+            --cyan:     #00ffff;
+            --gold:     #ffd700;
+            --red:      #ff4444;
+            --magenta:  #ff00ff;
+
+            /* Per-product accents */
+            --bpt-accent:  #00ff88;
+            --tcm-accent:  #4adc8a;
+            --tcp-accent:  #ffd700;
+            --tctp-accent: #d4a574;
+
+            --nav-height: 58px;
+            --tab-height: 38px;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            background: var(--void);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .shell {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* ======================================================
+           TOP NAV
+        ====================================================== */
+        .top-nav {
+            height: var(--nav-height);
+            min-height: var(--nav-height);
+            background: linear-gradient(180deg, #0c0c18 0%, var(--deep) 100%);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 12px;
+            z-index: 200;
+            position: relative;
+        }
+
+        /* Rainbow accent stripe */
+        .top-nav::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg,
+                var(--bpt-accent), var(--tcm-accent),
+                var(--tcp-accent), var(--tctp-accent),
+                var(--bpt-accent));
+            background-size: 400% 100%;
+            animation: nav-stripe 14s linear infinite;
+        }
+        @keyframes nav-stripe {
+            0%   { background-position: 0% 0%; }
+            100% { background-position: 400% 0%; }
+        }
+
+        /* ---- Logo ---- */
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            flex-shrink: 0;
+            padding-right: 16px;
+            border-right: 1px solid var(--border);
+            height: 100%;
+            user-select: none;
+        }
+
+        .nav-logo-icon {
+            width: 34px; height: 34px;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0,255,136,0.3);
+            animation: logo-pulse 4s ease-in-out infinite;
+            flex-shrink: 0;
+            background: var(--surface);
+        }
+        .nav-logo-icon img { width:100%; height:100%; object-fit:cover; }
+        .nav-logo-icon .logo-fallback {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.55rem;
+            font-weight: 900;
+            color: var(--green);
+            letter-spacing: 0.05em;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        @keyframes logo-pulse {
+            0%,100% { box-shadow: 0 0 6px rgba(0,255,136,0.12); }
+            50%      { box-shadow: 0 0 18px rgba(0,255,136,0.28); }
+        }
+
+        .nav-logo-text { line-height: 1.25; }
+        .nav-logo-text .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: var(--bright);
+        }
+        .nav-logo-text .brand .dot { color: var(--green); }
+        .nav-logo-text .tagline {
+            display: block;
+            font-size: 0.42rem;
+            font-weight: 400;
+            letter-spacing: 0.28em;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-top: 1px;
+        }
+
+        /* ---- Nav links area ---- */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            flex: 1;
+            height: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+            position: relative;
+        }
+        .nav-links::-webkit-scrollbar { display: none; }
+
+        /* ---- Individual nav link (top-level) ---- */
+        .nav-link {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.58rem;
+            letter-spacing: 0.14em;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            position: relative;
+            border: 1px solid transparent;
+            user-select: none;
+            flex-shrink: 0;
+        }
+        .nav-link:hover {
+            color: var(--text);
+            background: var(--surface-hover);
+            border-color: var(--border);
+        }
+        .nav-link.active {
+            color: var(--green);
+            background: var(--green-bg);
+            border-color: rgba(0,255,136,0.2);
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 20%; right: 20%;
+            height: 2px;
+            background: var(--green);
+            border-radius: 2px;
+            box-shadow: 0 0 8px rgba(0,255,136,0.4);
+        }
+
+        /* Per-product active colours */
+        .nav-link[data-product="bpt"].active        { color: var(--bpt-accent);  background: rgba(0,255,136,0.07);  border-color: rgba(0,255,136,0.2); }
+        .nav-link[data-product="bpt"].active::after { background: var(--bpt-accent); }
+        .nav-link[data-product="tcm"].active        { color: var(--tcm-accent);  background: rgba(74,220,138,0.07); border-color: rgba(74,220,138,0.2); }
+        .nav-link[data-product="tcm"].active::after { background: var(--tcm-accent); }
+        .nav-link[data-product="tcp"].active        { color: var(--tcp-accent);  background: rgba(255,215,0,0.07);  border-color: rgba(255,215,0,0.2); }
+        .nav-link[data-product="tcp"].active::after { background: var(--tcp-accent); }
+        .nav-link[data-product="tctp"].active       { color: var(--tctp-accent); background: rgba(212,165,116,0.07);border-color: rgba(212,165,116,0.2); }
+        .nav-link[data-product="tctp"].active::after{ background: var(--tctp-accent); }
+
+        .nav-link .link-icon  { font-size: 13px; line-height: 1; flex-shrink:0; }
+        .nav-link .link-label { line-height: 1; }
+        .nav-link .hotkey {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.42rem;
+            color: var(--muted);
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 1px 4px;
+            opacity: 0.55;
+        }
+
+        /* Dropdown chevron */
+        .nav-link .chevron {
+            font-size: 7px;
+            margin-left: 1px;
+            transition: transform 0.2s;
+            opacity: 0.5;
+        }
+        .nav-link.dropdown-open .chevron { transform: rotate(180deg); opacity: 1; }
+
+        /* ---- Dropdown panel ---- */
+        .nav-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(var(--nav-height) - 1px);
+            left: 0;
+            min-width: 220px;
+            background: var(--deep);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            z-index: 500;
+            padding: 6px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+        }
+        .nav-dropdown.open { display: flex; flex-direction: column; gap: 2px; }
+
+        .dropdown-item {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.58rem;
+            letter-spacing: 0.12em;
+            color: var(--muted);
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.18s;
+            border: 1px solid transparent;
+            user-select: none;
+        }
+        .dropdown-item:hover {
+            color: var(--text);
+            background: var(--surface-hover);
+            border-color: var(--border);
+        }
+        .dropdown-item.active {
+            color: var(--bpt-accent);
+            background: rgba(0,255,136,0.07);
+            border-color: rgba(0,255,136,0.18);
+        }
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 4px 6px;
+        }
+        .dropdown-label {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.44rem;
+            letter-spacing: 0.2em;
+            color: var(--muted);
+            padding: 6px 14px 2px;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        /* ---- Nav right ---- */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            padding-left: 14px;
+            border-left: 1px solid var(--border);
+            height: 100%;
+        }
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.58rem;
+            color: var(--muted);
+        }
+        .status-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 6px rgba(0,255,136,0.5);
+            animation: dot-blink 3s ease-in-out infinite;
+        }
+        @keyframes dot-blink {
+            0%,100% { opacity: 0.55; }
+            50%      { opacity: 1; }
+        }
+        .nav-btn {
+            width: 30px; height: 30px;
+            border-radius: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.18s;
+        }
+        .nav-btn:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-active);
+            color: var(--text);
+        }
+
+        /* ---- Mobile toggle ---- */
+        .mobile-toggle {
+            display: none;
+            width: 30px; height: 30px;
+            border-radius: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .mobile-drawer {
+            display: none;
+            position: absolute;
+            top: var(--nav-height);
+            left: 0; right: 0;
+            background: var(--deep);
+            border-bottom: 1px solid var(--border);
+            z-index: 300;
+            padding: 8px;
+            flex-direction: column;
+            gap: 3px;
+            max-height: calc(100vh - var(--nav-height));
+            overflow-y: auto;
+        }
+        .mobile-drawer.open { display: flex; }
+        .mobile-drawer .nav-link {
+            padding: 11px 16px;
+            font-size: 0.67rem;
+        }
+        .mobile-drawer .dropdown-item { font-size: 0.62rem; padding: 9px 24px; }
+
+        /* ======================================================
+           TAB BAR
+        ====================================================== */
+        .tab-bar {
+            height: var(--tab-height);
+            min-height: var(--tab-height);
+            background: var(--deep);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: stretch;
+            padding: 0 10px;
+            gap: 2px;
+            z-index: 99;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .tab-bar::-webkit-scrollbar { display: none; }
+
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 14px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--muted);
+            cursor: pointer;
+            border-radius: 7px 7px 0 0;
+            border: 1px solid transparent;
+            border-bottom: none;
+            transition: all 0.18s;
+            white-space: nowrap;
+            position: relative;
+            min-width: 130px;
+            max-width: 240px;
+            user-select: none;
+        }
+        .tab:hover { background: var(--surface); color: var(--text); }
+        .tab.active {
+            background: var(--surface);
+            color: var(--bright);
+            border-color: var(--border);
+        }
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0; right: 0;
+            height: 2px;
+        }
+        /* Per-product tab underlines */
+        .tab[data-product="bpt"].active::after       { background: var(--bpt-accent); }
+        .tab[data-product="tcm"].active::after       { background: var(--tcm-accent); }
+        .tab[data-product="tcp"].active::after       { background: var(--tcp-accent); }
+        .tab[data-product="tctp"].active::after      { background: var(--tctp-accent); }
+        .tab[data-product="bpt-why"].active::after   { background: var(--bpt-accent); }
+        .tab[data-product="bpt-manual"].active::after{ background: var(--bpt-accent); }
+        .tab[data-product="bpt-proof"].active::after { background: var(--bpt-accent); }
+        .tab[data-product="bpt-app"].active::after   { background: var(--bpt-accent); }
+
+        .tab-favicon { font-size: 11px; flex-shrink: 0; }
+        .tab-title   { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+        .tab-close {
+            width: 16px; height: 16px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: var(--muted);
+            flex-shrink: 0;
+            transition: all 0.15s;
+            opacity: 0;
+        }
+        .tab:hover .tab-close  { opacity: 1; }
+        .tab-close:hover { background: rgba(255,68,68,0.2); color: var(--red); }
+
+        /* URL bar */
+        .url-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+            padding: 0 4px;
+            flex-shrink: 0;
+        }
+        .url-nav-btn {
+            width: 24px; height: 24px;
+            border-radius: 4px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            transition: all 0.15s;
+        }
+        .url-nav-btn:hover { background: var(--surface-hover); color: var(--text); }
+        .url-nav-btn.disabled { opacity: 0.3; pointer-events: none; }
+        .url-display {
+            background: var(--void);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 4px 12px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.58rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 260px;
+            transition: border-color 0.2s;
+        }
+        .url-display:hover { border-color: var(--border-active); }
+        .url-lock  { color: var(--green); font-size: 9px; }
+        .url-protocol { color: var(--muted); opacity: 0.6; }
+        .url-host    { color: var(--bright); }
+        .url-host .accent { color: var(--green); }
+        .url-path  { color: var(--muted); }
+
+        /* ======================================================
+           VIEWPORT
+        ====================================================== */
+        .viewport {
+            flex: 1;
+            position: relative;
+            background: var(--void);
+            overflow: hidden;
+        }
+        .viewport iframe {
+            width: 100%; height: 100%;
+            border: none;
+            display: none;
+        }
+        .viewport iframe.active { display: block; }
+
+        /* Loading overlay */
+        .loading-overlay {
+            position: absolute;
+            top:0; left:0; right:0; bottom:0;
+            background: var(--void);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            z-index: 10;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .loading-overlay.hidden { opacity: 0; }
+        .loading-spinner {
+            width: 38px; height: 38px;
+            border: 3px solid var(--border);
+            border-top-color: var(--green);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.58rem;
+            letter-spacing: 0.3em;
+            color: var(--muted);
+        }
+
+        /* ======================================================
+           HOME / WELCOME SCREEN
+        ====================================================== */
+        .home-screen {
+            position: absolute;
+            top:0; left:0; right:0; bottom:0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            z-index: 5;
+            background: var(--void);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) transparent;
+        }
+        .home-screen::-webkit-scrollbar { width: 6px; }
+        .home-screen::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        .home-screen.hidden { display: none; }
+
+        .home-inner {
+            width: 100%;
+            max-width: 960px;
+            padding: 48px 24px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        /* Hero */
+        .home-hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .home-logo-wrap {
+            width: 88px; height: 88px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 0 auto 22px;
+            border: 1px solid rgba(0,255,136,0.25);
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: home-float 4s ease-in-out infinite;
+            box-shadow:
+                0 0 24px rgba(0,255,136,0.1),
+                0 0 60px rgba(0,255,255,0.06);
+        }
+        .home-logo-wrap img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .home-logo-wrap .fallback-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--green);
+            text-align: center;
+            line-height: 1.1;
+        }
+        @keyframes home-float {
+            0%,100% { transform: translateY(0) scale(1); }
+            50%      { transform: translateY(-10px) scale(1.02); }
+        }
+
+        .home-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.4rem, 4vw, 2.4rem);
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: var(--bright);
+            margin-bottom: 6px;
+        }
+        .home-title .dot  { color: var(--green); }
+        .home-title .ext  { color: var(--muted); font-weight: 400; }
+
+        .home-tagline {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(0.52rem, 1.4vw, 0.68rem);
+            letter-spacing: 0.38em;
+            color: var(--muted);
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .home-desc {
+            font-size: 0.9rem;
+            color: rgba(200,200,224,0.65);
+            max-width: 560px;
+            line-height: 1.7;
+            margin: 0 auto;
+        }
+
+        /* Product grid */
+        .home-section-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 0.35em;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            align-self: flex-start;
+            padding-left: 2px;
+            width: 100%;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, var(--surface), var(--deep));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px 20px;
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(0.4,0,0.2,1);
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            opacity: 0;
+            transition: opacity 0.28s;
+            border-radius: 12px 12px 0 0;
+        }
+        .product-card[data-product="bpt"]::before  { background: linear-gradient(90deg, var(--bpt-accent), var(--cyan)); }
+        .product-card[data-product="tcm"]::before  { background: linear-gradient(90deg, var(--tcm-accent), var(--green)); }
+        .product-card[data-product="tcp"]::before  { background: linear-gradient(90deg, var(--tcp-accent), #ffaa00); }
+        .product-card[data-product="tctp"]::before { background: linear-gradient(90deg, var(--tctp-accent), #b8860b); }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 36px rgba(0,0,0,0.35);
+        }
+        .product-card[data-product="bpt"]:hover  { border-color: rgba(0,255,136,0.35); }
+        .product-card[data-product="tcm"]:hover  { border-color: rgba(74,220,138,0.35); }
+        .product-card[data-product="tcp"]:hover  { border-color: rgba(255,215,0,0.35); }
+        .product-card[data-product="tctp"]:hover { border-color: rgba(212,165,116,0.35); }
+        .product-card:hover::before { opacity: 1; }
+
+        .product-card-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .product-card-icon {
+            font-size: 1.8rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .product-card-meta { flex: 1; }
+        .product-card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            color: var(--bright);
+            margin-bottom: 3px;
+        }
+        .product-card-badge {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.52rem;
+            letter-spacing: 0.1em;
+            padding: 2px 7px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .product-card[data-product="bpt"]  .product-card-badge { background: rgba(0,255,136,0.1);  color: var(--bpt-accent);  border: 1px solid rgba(0,255,136,0.25); }
+        .product-card[data-product="tcm"]  .product-card-badge { background: rgba(74,220,138,0.1); color: var(--tcm-accent);  border: 1px solid rgba(74,220,138,0.25); }
+        .product-card[data-product="tcp"]  .product-card-badge { background: rgba(255,215,0,0.1);  color: var(--tcp-accent);  border: 1px solid rgba(255,215,0,0.25); }
+        .product-card[data-product="tctp"] .product-card-badge { background: rgba(212,165,116,0.1);color: var(--tctp-accent); border: 1px solid rgba(212,165,116,0.25); }
+
+        .product-card-desc {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        .product-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .product-card-url {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.5rem;
+            color: var(--muted);
+            opacity: 0.6;
+        }
+        .product-card-hotkey {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.48rem;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 2px 6px;
+            opacity: 0.5;
+        }
+
+        /* BPT sub-links on home card */
+        .product-sublinks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .product-sublink {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.5rem;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            padding: 4px 9px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.18s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .product-sublink:hover {
+            color: var(--bpt-accent);
+            border-color: rgba(0,255,136,0.3);
+            background: rgba(0,255,136,0.05);
+        }
+
+        /* Ecosystem strip */
+        .ecosystem-strip {
+            width: 100%;
+            background: linear-gradient(135deg, var(--surface), var(--deep));
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .ecosystem-strip-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            color: var(--muted);
+            flex-shrink: 0;
+        }
+        .ecosystem-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex: 1;
+        }
+        .eco-pill {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.6rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid;
+        }
+        .eco-pill[data-product="bpt"]  { color: var(--bpt-accent);  border-color: rgba(0,255,136,0.25);  background: rgba(0,255,136,0.05); }
+        .eco-pill[data-product="tcm"]  { color: var(--tcm-accent);  border-color: rgba(74,220,138,0.25); background: rgba(74,220,138,0.05); }
+        .eco-pill[data-product="tcp"]  { color: var(--tcp-accent);  border-color: rgba(255,215,0,0.25);  background: rgba(255,215,0,0.05); }
+        .eco-pill[data-product="tctp"] { color: var(--tctp-accent); border-color: rgba(212,165,116,0.25);background: rgba(212,165,116,0.05); }
+        .eco-pill:hover { filter: brightness(1.3); transform: translateY(-1px); }
+
+        /* ======================================================
+           RESPONSIVE
+        ====================================================== */
+        @media (max-width: 860px) {
+            .nav-links       { display: none; }
+            .mobile-toggle   { display: flex; }
+            .url-display     { min-width: 160px; }
+            .product-grid    { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 580px) {
+            .top-nav         { padding: 0 10px; gap: 8px; }
+            .nav-logo-text   { display: none; }
+            .url-display     { min-width: 120px; font-size: 0.52rem; }
+            .tab             { min-width: 90px; padding: 0 10px; }
+            .nav-right       { padding-left: 8px; }
+            .home-inner      { padding: 28px 14px 48px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="shell">
+
+    <!-- ====================================================
+         TOP NAV
+    ==================================================== -->
+    <nav class="top-nav" id="top-nav">
+
+        <!-- Logo -->
+        <div class="nav-logo" onclick="showHome()" title="TruthComm.Industries — Home">
+            <div class="nav-logo-icon">
+                <img src="logo.png" alt="TCI"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="logo-fallback" style="display:none;">TCI</div>
+            </div>
+            <div class="nav-logo-text">
+                <span class="brand">TruthComm<span class="dot">.</span>Industries</span>
+                <span class="tagline">Ecosystem Explorer v2.0</span>
+            </div>
+        </div>
+
+        <!-- Desktop nav links -->
+        <div class="nav-links" id="nav-links">
+
+            <!-- BPT (with dropdown) -->
+            <div class="nav-link" data-page="bpt" data-product="bpt"
+                 id="navlink-bpt"
+                 onclick="handleNavClick(event,'bpt')"
+                 title="Beyond Price and Time — Press 1">
+                <span class="link-icon">⏳</span>
+                <span class="link-label">BEYOND PRICE &amp; TIME</span>
+                <span class="chevron" id="chevron-bpt">▾</span>
+                <span class="hotkey">1</span>
+
+                <!-- BPT Dropdown -->
+                <div class="nav-dropdown" id="dropdown-bpt" onclick="event.stopPropagation()">
+                    <div class="dropdown-label">Beyond Price &amp; Time</div>
+                    <div class="dropdown-item" data-page="bpt"
+                         onclick="navigateTo('bpt'); closeDropdowns();">
+                        <span>🏠</span> Overview
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-label">Sub-Pages</div>
+                    <div class="dropdown-item" data-page="bpt-why"
+                         onclick="navigateTo('bpt-why'); closeDropdowns();">
+                        <span>💡</span> Why It Matters
+                    </div>
+                    <div class="dropdown-item" data-page="bpt-manual"
+                         onclick="navigateTo('bpt-manual'); closeDropdowns();">
+                        <span>📖</span> Manual
+                    </div>
+                    <div class="dropdown-item" data-page="bpt-proof"
+                         onclick="navigateTo('bpt-proof'); closeDropdowns();">
+                        <span>🔬</span> Proof
+                    </div>
+                    <div class="dropdown-item" data-page="bpt-app"
+                         onclick="navigateTo('bpt-app'); closeDropdowns();">
+                        <span>🎰</span> STASIS PM | AM
+                    </div>
+                </div>
+            </div>
+
+            <!-- TC Modular -->
+            <div class="nav-link" data-page="tcm" data-product="tcm"
+                 onclick="navigateTo('tcm')"
+                 title="TC Modular — Press 2">
+                <span class="link-icon">🔧</span>
+                <span class="link-label">TC MODULAR</span>
+                <span class="hotkey">2</span>
+            </div>
+
+            <!-- TC Pipeline -->
+            <div class="nav-link" data-page="tcp" data-product="tcp"
+                 onclick="navigateTo('tcp')"
+                 title="TC Pipeline — Press 3">
+                <span class="link-icon">🚰</span>
+                <span class="link-label">TC PIPELINE</span>
+                <span class="hotkey">3</span>
+            </div>
+
+            <!-- TCTP -->
+            <div class="nav-link" data-page="tctp" data-product="tctp"
+                 onclick="navigateTo('tctp')"
+                 title="TruthComm Trusted Partners — Press 4">
+                <span class="link-icon">🤝</span>
+                <span class="link-label">TCTP</span>
+                <span class="hotkey">4</span>
+            </div>
+
+        </div><!-- /nav-links -->
+
+        <div class="mobile-toggle" onclick="toggleMobileDrawer()">☰</div>
+
+        <!-- Right controls -->
+        <div class="nav-right">
+            <div class="nav-status">
+                <div class="status-dot"></div>
+                <span id="status-text">LIVE</span>
+            </div>
+            <div class="nav-btn" onclick="refreshCurrent()" title="Refresh">↻</div>
+            <div class="nav-btn" onclick="toggleFullscreen()" title="Fullscreen">⛶</div>
+        </div>
+
+        <!-- Mobile drawer -->
+        <div class="mobile-drawer" id="mobile-drawer">
+            <div class="nav-link" onclick="showHome(); closeMobileDrawer();">
+                <span class="link-icon">🏠</span>
+                <span class="link-label">HOME</span>
+            </div>
+            <div class="nav-link" onclick="navigateTo('bpt'); closeMobileDrawer();" data-product="bpt">
+                <span class="link-icon">⏳</span>
+                <span class="link-label">BEYOND PRICE &amp; TIME</span>
+            </div>
+            <div class="dropdown-item" onclick="navigateTo('bpt-why'); closeMobileDrawer();">
+                <span>💡</span> Why It Matters
+            </div>
+            <div class="dropdown-item" onclick="navigateTo('bpt-manual'); closeMobileDrawer();">
+                <span>📖</span> Manual
+            </div>
+            <div class="dropdown-item" onclick="navigateTo('bpt-proof'); closeMobileDrawer();">
+                <span>🔬</span> Proof
+            </div>
+            <div class="dropdown-item" onclick="navigateTo('bpt-app'); closeMobileDrawer();">
+                <span>🎰</span> STASIS PM | AM
+            </div>
+            <div class="nav-link" onclick="navigateTo('tcm'); closeMobileDrawer();" data-product="tcm">
+                <span class="link-icon">🔧</span>
+                <span class="link-label">TC MODULAR</span>
+            </div>
+            <div class="nav-link" onclick="navigateTo('tcp'); closeMobileDrawer();" data-product="tcp">
+                <span class="link-icon">🚰</span>
+                <span class="link-label">TC PIPELINE</span>
+            </div>
+            <div class="nav-link" onclick="navigateTo('tctp'); closeMobileDrawer();" data-product="tctp">
+                <span class="link-icon">🤝</span>
+                <span class="link-label">TCTP</span>
+            </div>
+        </div>
+
+    </nav>
+
+    <!-- ====================================================
+         TAB BAR
+    ==================================================== -->
+    <div class="tab-bar" id="tab-bar">
+        <div class="url-bar">
+            <div class="url-nav-btn disabled" id="btn-back"    onclick="goBack()"    title="Back">←</div>
+            <div class="url-nav-btn disabled" id="btn-forward" onclick="goForward()" title="Forward">→</div>
+            <div class="url-nav-btn"          id="btn-refresh" onclick="refreshCurrent()" title="Refresh">↻</div>
+            <div class="url-display" id="url-display">
+                <span class="url-lock">🔒</span>
+                <span id="url-text">
+                    <span class="url-protocol">https://</span><span class="url-host"><span class="accent">www</span>.truthcomm.industries</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================
+         VIEWPORT
+    ==================================================== -->
+    <div class="viewport" id="viewport">
+
+        <!-- Loading -->
+        <div class="loading-overlay hidden" id="loading-overlay">
+            <div class="loading-spinner"></div>
+            <div class="loading-text" id="loading-text">LOADING</div>
+        </div>
+
+        <!-- ===== HOME SCREEN ===== -->
+        <div class="home-screen" id="home-screen">
+            <div class="home-inner">
+
+                <!-- Hero -->
+                <div class="home-hero">
+                    <div class="home-logo-wrap">
+                        <img src="logo.png" alt="TruthComm.Industries"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="fallback-logo" style="display:none;">TCI</div>
+                    </div>
+                    <h1 class="home-title">
+                        TruthComm<span class="dot">.</span><span class="ext">Industries</span>
+                    </h1>
+                    <p class="home-tagline">Explore the Ecosystem</p>
+                    <p class="home-desc">
+                        An integrated exploratory browser for the TruthComm brand ecosystem —
+                        spanning financial intelligence, modular construction, capital pipelines,
+                        and trusted-partner investment vehicles.
+                    </p>
+                </div>
+
+                <!-- Products -->
+                <div class="home-section-label">— Products &amp; Ideas</div>
+
+                <div class="product-grid">
+
+                    <!-- BPT -->
+                    <div class="product-card" data-product="bpt"
+                         onclick="navigateTo('bpt')">
+                        <div class="product-card-top">
+                            <div class="product-card-icon">⏳</div>
+                            <div class="product-card-meta">
+                                <div class="product-card-title">BEYOND PRICE &amp; TIME</div>
+                                <div class="product-card-badge">FINANCIAL INTELLIGENCE</div>
+                            </div>
+                        </div>
+                        <p class="product-card-desc">
+                            The law that governs everything. Explore why price and time are
+                            the primal signals of civilisation — and how STASIS models
+                            prediction markets in real time.
+                        </p>
+                        <div class="product-sublinks" onclick="event.stopPropagation()">
+                            <div class="product-sublink" onclick="navigateTo('bpt-why')">
+                                💡 <span>WHY</span>
+                            </div>
+                            <div class="product-sublink" onclick="navigateTo('bpt-manual')">
+                                📖 <span>MANUAL</span>
+                            </div>
+                            <div class="product-sublink" onclick="navigateTo('bpt-proof')">
+                                🔬 <span>PROOF</span>
+                            </div>
+                            <div class="product-sublink" onclick="navigateTo('bpt-app')">
+                                🎰 <span>STASIS PM|AM</span>
+                            </div>
+                        </div>
+                        <div class="product-card-footer" style="margin-top:12px;">
+                            <span class="product-card-url">menu.beyondpriceandtime.com</span>
+                            <span class="product-card-hotkey">Press 1</span>
+                        </div>
+                    </div>
+
+                    <!-- TC Modular -->
+                    <div class="product-card" data-product="tcm"
+                         onclick="navigateTo('tcm')">
+                        <div class="product-card-top">
+                            <div class="product-card-icon">🔧</div>
+                            <div class="product-card-meta">
+                                <div class="product-card-title">TC MODULAR</div>
+                                <div class="product-card-badge">MANUFACTURING &amp; DEPLOYMENT</div>
+                            </div>
+                        </div>
+                        <p class="product-card-desc">
+                            The repeatable modular manufacturing, transport, and field-deployment
+                            engine behind TruthOS. Building the same burger — thousands of times —
+                            with controlled variation.
+                        </p>
+                        <div class="product-card-footer">
+                            <span class="product-card-url">modular.truthcomm.industries</span>
+                            <span class="product-card-hotkey">Press 2</span>
+                        </div>
+                    </div>
+
+                    <!-- TC Pipeline -->
+                    <div class="product-card" data-product="tcp"
+                         onclick="navigateTo('tcp')">
+                        <div class="product-card-top">
+                            <div class="product-card-icon">🚰</div>
+                            <div class="product-card-meta">
+                                <div class="product-card-title">TC PIPELINE</div>
+                                <div class="product-card-badge">DEAL FLOW &amp; PROCUREMENT</div>
+                            </div>
+                        </div>
+                        <p class="product-card-desc">
+                            The diversified development pipeline extending beyond Ramble —
+                            campgrounds, 4M housing, commercial modular. Scope standardisation
+                            meets nationwide deal origination.
+                        </p>
+                        <div class="product-card-footer">
+                            <span class="product-card-url">pipeline.truthcomm.industries</span>
+                            <span class="product-card-hotkey">Press 3</span>
+                        </div>
+                    </div>
+
+                    <!-- TCTP -->
+                    <div class="product-card" data-product="tctp"
+                         onclick="navigateTo('tctp')">
+                        <div class="product-card-top">
+                            <div class="product-card-icon">🤝</div>
+                            <div class="product-card-meta">
+                                <div class="product-card-title">TCTP</div>
+                                <div class="product-card-badge">TRUSTED PARTNERS LLC</div>
+                            </div>
+                        </div>
+                        <p class="product-card-desc">
+                            The closed, high-trust capital and governance vehicle inside TruthOS.
+                            Ten partners. Equal equity. 120-day note cycles. Aligned incentives
+                            across Ramble, TC Modular, and TruthComm.
+                        </p>
+                        <div class="product-card-footer">
+                            <span class="product-card-url">tctp.truthcomm.industries</span>
+                            <span class="product-card-hotkey">Press 4</span>
+                        </div>
+                    </div>
+
+                </div><!-- /product-grid -->
+
+                <!-- Ecosystem strip -->
+                <div class="home-section-label">— Ecosystem at a Glance</div>
+                <div class="ecosystem-strip">
+                    <span class="ecosystem-strip-label">QUICK LAUNCH</span>
+                    <div class="ecosystem-pills">
+                        <div class="eco-pill" data-product="bpt"  onclick="navigateTo('bpt')">⏳ BPT Overview</div>
+                        <div class="eco-pill" data-product="bpt"  onclick="navigateTo('bpt-why')">💡 Why It Matters</div>
+                        <div class="eco-pill" data-product="bpt"  onclick="navigateTo('bpt-app')">🎰 STASIS Live</div>
+                        <div class="eco-pill" data-product="tcm"  onclick="navigateTo('tcm')">🔧 TC Modular</div>
+                        <div class="eco-pill" data-product="tcp"  onclick="navigateTo('tcp')">🚰 TC Pipeline</div>
+                        <div class="eco-pill" data-product="tctp" onclick="navigateTo('tctp')">🤝 Partner Portal</div>
+                    </div>
+                </div>
+
+            </div><!-- /home-inner -->
+        </div><!-- /home-screen -->
+
+    </div><!-- /viewport -->
+
+</div><!-- /shell -->
+
+<script>
+// =============================================================
+// PAGE REGISTRY
+// =============================================================
+const PAGES = {
+    // ── Top-level products ────────────────────────────────────
+    bpt: {
+        url:     'https://menu.beyondpriceandtime.com',
+        title:   'Beyond Price & Time',
+        icon:    '⏳',
+        product: 'bpt',
+        urlDisplay: { host: 'beyondpriceandtime.com', path: '' },
+        color:   '#00ff88',
+        children:['bpt-why','bpt-manual','bpt-proof','bpt-app'],
+    },
+    tcm: {
+        url:     'https://modular.truthcomm.industries',
+        title:   'TC Modular',
+        icon:    '🔧',
+        product: 'tcm',
+        urlDisplay: { host: 'modular.truthcomm<span class="dot">.</span>industries', path: '' },
+        color:   '#4adc8a',
+    },
+    tcp: {
+        url:     'https://pipeline.truthcomm.industries',
+        title:   'TC Pipeline',
+        icon:    '🚰',
+        product: 'tcp',
+        urlDisplay: { host: 'pipeline.truthcomm<span class="dot">.</span>industries', path: '' },
+        color:   '#ffd700',
+    },
+    tctp: {
+        url:     'https://tctp.truthcomm.industries',
+        title:   'TCTP — Trusted Partners',
+        icon:    '🤝',
+        product: 'tctp',
+        urlDisplay: { host: 'tctp.truthcomm<span class="dot">.</span>industries', path: '' },
+        color:   '#d4a574',
+    },
+    // ── BPT sub-pages ─────────────────────────────────────────
+    'bpt-why': {
+        url:     'https://why.beyondpriceandtime.com',
+        title:   'Why It Matters',
+        icon:    '💡',
+        product: 'bpt',
+        parent:  'bpt',
+        urlDisplay: { host: 'why.beyondpriceandtime.com', path: '' },
+        color:   '#00ff88',
+    },
+    'bpt-manual': {
+        url:     'https://manual.beyondpriceandtime.com',
+        title:   'BPT Manual',
+        icon:    '📖',
+        product: 'bpt',
+        parent:  'bpt',
+        urlDisplay: { host: 'manual.beyondpriceandtime.com', path: '' },
+        color:   '#00ff88',
+    },
+    'bpt-proof': {
+        url:     'https://proof.beyondpriceandtime.com',
+        title:   'BPT Proof',
+        icon:    '🔬',
+        product: 'bpt',
+        parent:  'bpt',
+        urlDisplay: { host: 'proof.beyondpriceandtime.com', path: '' },
+        color:   '#00ff88',
+    },
+    'bpt-app': {
+        url:     'https://app.beyondpriceandtime.com',
+        title:   'STASIS PM | AM',
+        icon:    '🎰',
+        product: 'bpt',
+        parent:  'bpt',
+        urlDisplay: { host: 'app.beyondpriceandtime.com', path: '' },
+        color:   '#00ff88',
+    },
+};
+
+// Canonical display order for tabs
+const TAB_ORDER = ['bpt','bpt-why','bpt-manual','bpt-proof','bpt-app','tcm','tcp','tctp'];
+
+// =============================================================
+// STATE
+// =============================================================
+let openTabs   = [];
+let activeTab  = null;
+let iframes    = {};
+let navHistory = [];
+let navIdx     = -1;
+
+const viewport      = document.getElementById('viewport');
+const tabBarEl      = document.getElementById('tab-bar');
+const urlTextEl     = document.getElementById('url-text');
+const homeScreenEl  = document.getElementById('home-screen');
+const loadingEl     = document.getElementById('loading-overlay');
+const loadingTextEl = document.getElementById('loading-text');
+
+// =============================================================
+// NAV CLICK — toggle dropdown OR direct navigate
+// =============================================================
+function handleNavClick(e, key) {
+    e.stopPropagation();
+    const dropdown = document.getElementById('dropdown-' + key);
+    const chevron  = document.getElementById('chevron-' + key);
+    const link     = e.currentTarget;
+
+    if (dropdown) {
+        const isOpen = dropdown.classList.contains('open');
+        closeDropdowns();
+        if (!isOpen) {
+            dropdown.classList.add('open');
+            link.classList.add('dropdown-open');
+        }
+    } else {
+        navigateTo(key);
+    }
+}
+
+function closeDropdowns() {
+    document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('dropdown-open'));
+}
+
+// Close dropdowns when clicking outside
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav-link')) closeDropdowns();
+});
+
+// =============================================================
+// NAVIGATE
+// =============================================================
+function navigateTo(key) {
+    const page = PAGES[key];
+    if (!page) return;
+
+    if (!openTabs.includes(key)) {
+        openTabs.push(key);
+        openTabs.sort((a,b) => TAB_ORDER.indexOf(a) - TAB_ORDER.indexOf(b));
+        createIframe(key, page);
+        renderTabs();
+    }
+    setActiveTab(key);
+
+    if (navHistory[navIdx] !== key) {
+        navHistory = navHistory.slice(0, navIdx + 1);
+        navHistory.push(key);
+        navIdx = navHistory.length - 1;
+    }
+    updateHistoryBtns();
+    closeDropdowns();
+    closeMobileDrawer();
+}
+
+function showHome() {
+    setActiveTab(null);
+    closeDropdowns();
+    closeMobileDrawer();
+}
+
+// =============================================================
+// SET ACTIVE TAB
+// =============================================================
+function setActiveTab(key) {
+    activeTab = key;
+
+    // Show/hide home screen
+    homeScreenEl.classList.toggle('hidden', key !== null);
+
+    // Toggle iframe visibility
+    Object.keys(iframes).forEach(k => {
+        iframes[k].classList.toggle('active', k === key);
+    });
+
+    renderTabs();
+    updateNavLinkActive(key);
+    updateURLBar(key);
+}
+
+function updateNavLinkActive(key) {
+    const product = key ? (PAGES[key].parent || key) : null;
+
+    // Top-level nav links
+    document.querySelectorAll('.nav-link[data-page]').forEach(link => {
+        const lPage = link.dataset.page;
+        link.classList.toggle('active', lPage === key || lPage === product);
+    });
+
+    // Dropdown items
+    document.querySelectorAll('.dropdown-item[data-page]').forEach(item => {
+        item.classList.toggle('active', item.dataset.page === key);
+    });
+
+    // Mobile drawer
+    document.querySelectorAll('.mobile-drawer .nav-link').forEach(link => {
+        const lProduct = link.dataset.product;
+        if (lProduct) link.classList.toggle('active', lProduct === product);
+    });
+}
+
+function updateURLBar(key) {
+    if (key && PAGES[key]) {
+        const p = PAGES[key];
+        const hostHTML = p.urlDisplay
+            ? p.urlDisplay.host
+            : key + '.truthcomm.industries';
+        urlTextEl.innerHTML =
+            `<span class="url-protocol">https://</span>` +
+            `<span class="url-host">${hostHTML}</span>` +
+            (p.urlDisplay && p.urlDisplay.path
+                ? `<span class="url-path">${p.urlDisplay.path}</span>` : '');
+    } else {
+        urlTextEl.innerHTML =
+            `<span class="url-protocol">https://</span>` +
+            `<span class="url-host"><span class="accent">www</span>.truthcomm` +
+            `<span class="dot">.</span>industries</span>`;
+    }
+}
+
+// =============================================================
+// CLOSE / REMOVE TAB
+// =============================================================
+function closeTab(key, e) {
+    if (e) e.stopPropagation();
+    const idx = openTabs.indexOf(key);
+    if (idx === -1) return;
+
+    openTabs.splice(idx, 1);
+    if (iframes[key]) { iframes[key].remove(); delete iframes[key]; }
+
+    if (activeTab === key) {
+        if (openTabs.length > 0) {
+            setActiveTab(openTabs[Math.min(idx, openTabs.length - 1)]);
+        } else {
+            setActiveTab(null);
+        }
+    }
+    renderTabs();
+}
+
+// =============================================================
+// IFRAME
+// =============================================================
+function createIframe(key, page) {
+    if (iframes[key]) return;
+
+    const frame = document.createElement('iframe');
+    frame.src   = page.url;
+    frame.id    = 'frame-' + key;
+    frame.title = page.title;
+    frame.setAttribute('sandbox',
+        'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
+    frame.setAttribute('loading', 'lazy');
+    frame.dataset.product = page.product;
+
+    loadingTextEl.textContent = 'LOADING ' + page.title.toUpperCase();
+    showLoading();
+    frame.addEventListener('load', hideLoading);
+
+    viewport.appendChild(frame);
+    iframes[key] = frame;
+}
+
+function showLoading() { loadingEl.classList.remove('hidden'); }
+function hideLoading()  { loadingEl.classList.add('hidden'); }
+
+// =============================================================
+// RENDER TABS
+// =============================================================
+function renderTabs() {
+    tabBarEl.querySelectorAll('.tab').forEach(t => t.remove());
+    const urlBar = tabBarEl.querySelector('.url-bar');
+
+    openTabs.forEach(key => {
+        const page = PAGES[key];
+        if (!page) return;
+
+        const tab = document.createElement('div');
+        tab.className = `tab${key === activeTab ? ' active' : ''}`;
+        tab.dataset.product = page.product;
+        tab.title = page.title;
+        tab.onclick = () => navigateTo(key);
+
+        tab.innerHTML =
+            `<span class="tab-favicon">${page.icon}</span>` +
+            `<span class="tab-title">${page.title}</span>` +
+            `<span class="tab-close" onclick="closeTab('${key}',event)">✕</span>`;
+
+        tabBarEl.insertBefore(tab, urlBar);
+    });
+}
+
+// =============================================================
+// HISTORY
+// =============================================================
+function goBack() {
+    if (navIdx > 0) {
+        navIdx--;
+        const k = navHistory[navIdx];
+        openTabs.includes(k) ? setActiveTab(k) : setActiveTab(null);
+        updateHistoryBtns();
+    }
+}
+
+function goForward() {
+    if (navIdx < navHistory.length - 1) {
+        navIdx++;
+        const k = navHistory[navIdx];
+        openTabs.includes(k) ? setActiveTab(k) : navigateTo(k);
+        updateHistoryBtns();
+    }
+}
+
+function updateHistoryBtns() {
+    document.getElementById('btn-back').classList.toggle('disabled',    navIdx <= 0);
+    document.getElementById('btn-forward').classList.toggle('disabled', navIdx >= navHistory.length - 1);
+}
+
+function refreshCurrent() {
+    if (activeTab && iframes[activeTab]) {
+        showLoading();
+        iframes[activeTab].src = iframes[activeTab].src;
+    }
+}
+
+// =============================================================
+// MOBILE DRAWER
+// =============================================================
+function toggleMobileDrawer() {
+    document.getElementById('mobile-drawer').classList.toggle('open');
+}
+function closeMobileDrawer() {
+    document.getElementById('mobile-drawer').classList.remove('open');
+}
+document.addEventListener('click', (e) => {
+    const drawer  = document.getElementById('mobile-drawer');
+    const toggle  = document.querySelector('.mobile-toggle');
+    if (drawer.classList.contains('open') &&
+        !drawer.contains(e.target) &&
+        !toggle.contains(e.target)) {
+        closeMobileDrawer();
+    }
+});
+
+// =============================================================
+// FULLSCREEN
+// =============================================================
+function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+        document.exitFullscreen().catch(() => {});
+    }
+}
+
+// =============================================================
+// KEYBOARD SHORTCUTS
+// =============================================================
+document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+    // 1-4 = top-level products
+    if (e.key === '1') { e.preventDefault(); navigateTo('bpt');  }
+    if (e.key === '2') { e.preventDefault(); navigateTo('tcm');  }
+    if (e.key === '3') { e.preventDefault(); navigateTo('tcp');  }
+    if (e.key === '4') { e.preventDefault(); navigateTo('tctp'); }
+
+    // BPT sub-pages via Alt+1-4
+    if (e.altKey && e.key === '1') { e.preventDefault(); navigateTo('bpt-why');    }
+    if (e.altKey && e.key === '2') { e.preventDefault(); navigateTo('bpt-manual'); }
+    if (e.altKey && e.key === '3') { e.preventDefault(); navigateTo('bpt-proof');  }
+    if (e.altKey && e.key === '4') { e.preventDefault(); navigateTo('bpt-app');    }
+
+    // History
+    if (e.altKey && e.key === 'ArrowLeft')  { e.preventDefault(); goBack();    }
+    if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); goForward(); }
+
+    // Close tab
+    if ((e.ctrlKey || e.metaKey) && e.key === 'w') {
+        e.preventDefault();
+        if (activeTab) closeTab(activeTab, null);
+    }
+
+    // Escape = home
+    if (e.key === 'Escape') { closeDropdowns(); closeMobileDrawer(); showHome(); }
+
+    // Refresh
+    if ((e.ctrlKey || e.metaKey) && e.key === 'r') { e.preventDefault(); refreshCurrent(); }
+
+    // Ctrl+Tab = cycle tabs
+    if (e.ctrlKey && e.key === 'Tab') {
+        e.preventDefault();
+        if (openTabs.length > 1) {
+            const i = openTabs.indexOf(activeTab);
+            const n = e.shiftKey
+                ? (i - 1 + openTabs.length) % openTabs.length
+                : (i + 1) % openTabs.length;
+            navigateTo(openTabs[n]);
+        }
+    }
+
+    // H = home
+    if (e.key === 'h' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        showHome();
+    }
+});
+
+// =============================================================
+// INIT
+// =============================================================
+renderTabs();
+updateHistoryBtns();
+updateURLBar(null);
+</script>
+
+</body>
+</html>
